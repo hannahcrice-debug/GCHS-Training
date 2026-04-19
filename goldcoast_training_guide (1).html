@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Gold Coast Hydro Solutions — Field Training Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C89535;
+    --gold-light: #e4b95a;
+    --navy: #0F1B2E;
+    --navy-light: #1a2d47;
+    --ocean: #4A91C4;
+    --seafoam: #8BBFD6;
+    --sand: #F5EDD8;
+    --white: #FFFFFF;
+    --danger: #e05252;
+    --success: #4caf7d;
+    --warning: #f0a500;
+    --text-light: #a8b8cc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 20px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .header-logo {
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .header-subtitle {
+    font-size: 10px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    height: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 10px;
+    color: var(--text-light);
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--navy-light);
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(200,149,53,0.3);
+    color: var(--text-light);
+    background: transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .nav-tab.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content {
+    padding: 0 0 80px;
+  }
+  .module {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .module.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── HERO BANNERS ── */
+  .module-hero {
+    background: linear-gradient(135deg, var(--navy-light), #0d2240);
+    border-bottom: 3px solid var(--gold);
+    padding: 24px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-hero::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(200,149,53,0.08);
+  }
+  .module-eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .module-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--navy-light);
+    border: 1px solid rgba(200,149,53,0.15);
+    border-radius: 12px;
+    margin: 12px 16px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 16px;
+    background: rgba(200,149,53,0.08);
+    border-bottom: 1px solid rgba(200,149,53,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-header-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .card-header-text { flex: 1; }
+  .card-header-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .card-header-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+  .card-toggle {
+    color: var(--gold);
+    font-size: 16px;
+    transition: transform 0.3s;
+    font-weight: 700;
+  }
+  .card-toggle.open { transform: rotate(180deg); }
+  .card-body {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .card-body.open {
+    max-height: 3000px;
+    padding: 16px;
+  }
+
+  /* ── STEPS ── */
+  .step-list { list-style: none; }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-content { flex: 1; }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+  .step-detail {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .step-check {
+    width: 22px; height: 22px;
+    border: 2px solid rgba(200,149,53,0.4);
+    border-radius: 5px;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+    margin-top: 3px;
+  }
+  .step-check.checked {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  /* ── ALERTS ── */
+  .alert {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-danger { background: rgba(224,82,82,0.15); border: 1px solid rgba(224,82,82,0.3); color: #ffaaaa; }
+  .alert-warning { background: rgba(240,165,0,0.12); border: 1px solid rgba(240,165,0,0.3); color: #ffd980; }
+  .alert-success { background: rgba(76,175,125,0.12); border: 1px solid rgba(76,175,125,0.3); color: #a3f0cb; }
+  .alert-info { background: rgba(74,145,196,0.12); border: 1px solid rgba(74,145,196,0.3); color: #b3d9f0; }
+
+  /* ── CHEM TABLE ── */
+  .chem-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .chem-table th {
+    background: rgba(200,149,53,0.2);
+    padding: 8px;
+    text-align: left;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .chem-table td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #ccd6e0;
+    vertical-align: top;
+  }
+  .chem-table tr:last-child td { border-bottom: none; }
+  .eco-badge {
+    background: rgba(76,175,125,0.2);
+    color: #a3f0cb;
+    border: 1px solid rgba(76,175,125,0.3);
+    border-radius: 4px;
+    font-size: 9px;
+    padding: 2px 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ── PILLS / TAGS ── */
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .pill-gold { background: rgba(200,149,53,0.2); color: var(--gold); border: 1px solid rgba(200,149,53,0.4); }
+  .pill-red { background: rgba(224,82,82,0.2); color: #ff9a9a; border: 1px solid rgba(224,82,82,0.3); }
+  .pill-green { background: rgba(76,175,125,0.2); color: #a3f0cb; border: 1px solid rgba(76,175,125,0.3); }
+  .pill-blue { background: rgba(74,145,196,0.2); color: #b3d9f0; border: 1px solid rgba(74,145,196,0.3); }
+
+  /* ── NOZZLE GUIDE ── */
+  .nozzle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nozzle-card {
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .nozzle-color { font-size: 28px; margin-bottom: 6px; }
+  .nozzle-degree { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .nozzle-use { font-size: 11px; color: var(--text-light); line-height: 1.4; }
+  .n-red { background: rgba(220,50,50,0.12); }
+  .n-yellow { background: rgba(240,180,0,0.12); }
+  .n-green { background: rgba(50,180,100,0.12); }
+  .n-white { background: rgba(200,200,200,0.08); }
+  .n-black { background: rgba(100,100,100,0.2); }
+  .n-turbo { background: rgba(200,149,53,0.12); }
+
+  /* ── QUIZ ── */
+  .quiz-question {
+    background: rgba(74,145,196,0.1);
+    border: 1px solid rgba(74,145,196,0.2);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .quiz-q { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-opt {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover { background: rgba(200,149,53,0.15); border-color: rgba(200,149,53,0.3); }
+  .quiz-opt.correct { background: rgba(76,175,125,0.2); border-color: var(--success); color: #a3f0cb; }
+  .quiz-opt.wrong { background: rgba(224,82,82,0.15); border-color: var(--danger); color: #ffaaaa; }
+  .quiz-feedback { font-size: 11px; margin-top: 8px; padding: 8px; border-radius: 6px; }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    padding: 16px 16px 4px;
+    font-weight: 700;
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--navy-light);
+    border-top: 1px solid rgba(200,149,53,0.2);
+    display: flex;
+    padding: 8px 16px 12px;
+    gap: 10px;
+    z-index: 99;
+  }
+  .btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-secondary { background: rgba(255,255,255,0.07); color: var(--text-light); border: 1px solid rgba(255,255,255,0.1); }
+
+  /* ── MISC ── */
+  p { font-size: 12px; color: var(--text-light); line-height: 1.7; margin-bottom: 10px; }
+  h3 { font-size: 14px; font-weight: 700; color: var(--white); margin: 14px 0 8px; }
+  h4 { font-size: 12px; font-weight: 700; color: var(--gold); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  ul { padding-left: 16px; margin-bottom: 10px; }
+  li { font-size: 12px; color: var(--text-light); margin-bottom: 5px; line-height: 1.5; }
+  strong { color: var(--white); }
+  hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 14px 0; }
+
+  .highlight-box {
+    background: rgba(200,149,53,0.1);
+    border: 1px solid rgba(200,149,53,0.25);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .highlight-box p { color: #e8d5a8; margin: 0; }
+
+  .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+
+  /* ── SCROLLABLE TABLES ── */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  .divider-wave {
+    text-align: center;
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 4px;
+    padding: 8px 0;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">🌊</div>
+    <div>
+      <div class="header-title">Gold Coast Hydro Solutions</div>
+      <div class="header-subtitle">Field Training Guide</div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 of 0 steps completed</div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" onclick="showModule(0)">Welcome</button>
+  <button class="nav-tab" onclick="showModule(1)">Safety</button>
+  <button class="nav-tab" onclick="showModule(2)">Equipment</button>
+  <button class="nav-tab" onclick="showModule(3)">Chemicals</button>
+  <button class="nav-tab" onclick="showModule(4)">Arrival</button>
+  <button class="nav-tab" onclick="showModule(5)">Services</button>
+  <button class="nav-tab" onclick="showModule(6)">Add-Ons</button>
+  <button class="nav-tab" onclick="showModule(7)">Surfaces</button>
+  <button class="nav-tab" onclick="showModule(8)">Elk Grove</button>
+  <button class="nav-tab" onclick="showModule(9)">Wrap-Up</button>
+  <button class="nav-tab" onclick="showModule(10)">Quiz</button>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════ MODULE 0 – WELCOME ══════════════════════════════════ -->
+<div class="module active" id="module-0">
+  <div class="module-hero">
+    <div class="module-eyebrow">Welcome to the Team</div>
+    <div class="module-title">Your Field Training Guide</div>
+    <div class="module-desc">Everything you need to do this job right — from zero experience to your first solo job. Work through each section top to bottom before your first day on the road.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🏠</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Who We Are</div>
+        <div class="card-header-sub">About Gold Coast Hydro Solutions</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Gold Coast Hydro Solutions is a family-owned exterior cleaning company based in Elk Grove, CA, owned by Trent and Hannah Grossman. We are a residential specialist — we don't chase commercial contracts. We focus on making Elk Grove homes look their absolute best.</p>
+      <p>Our brand is <strong>coastal-luxury</strong>. That means we show up looking professional, we protect the customer's property like it's our own, we leave the job site immaculate, and we represent the company with pride.</p>
+      <div class="highlight-box">
+        <p>💛 <strong>Tagline:</strong> "Family Owned. Locally Rooted. Quality Driven."</p>
+      </div>
+      <p>Our main contact info: <strong>(916) 282-9112</strong> | info@goldcoasthydrosolutions.com | www.goldcoasthydrosolutions.com</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">📋</div>
+      <div class="card-header-text">
+        <div class="card-header-title">How This Guide Works</div>
+        <div class="card-header-sub">Read every module before your first job</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Use the tabs at the top to move between modules. Inside each module, tap any card header to expand it. Check off steps as you learn them — your progress is tracked at the top.</p>
+      <p>The modules in order:</p>
+      <ul>
+        <li><strong>Safety</strong> — Non-negotiable rules. Read this first and know it cold.</li>
+        <li><strong>Equipment</strong> — What every piece of gear does and how to use it.</li>
+        <li><strong>Chemicals</strong> — What goes where and how to mix it safely.</li>
+        <li><strong>Arrival</strong> — Standard job site setup process.</li>
+        <li><strong>Services</strong> — Step-by-step instructions for each package.</li>
+        <li><strong>Add-Ons</strong> — How to execute every upsell service.</li>
+        <li><strong>Surfaces</strong> — How to treat different surface types.</li>
+        <li><strong>Elk Grove</strong> — Local issues and how to handle them.</li>
+        <li><strong>Wrap-Up</strong> — End-of-job checklist and customer interaction.</li>
+        <li><strong>Quiz</strong> — Test yourself before your first solo job.</li>
+      </ul>
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>Do NOT skip the Safety and Chemicals modules. Getting these wrong can seriously hurt you or damage a customer's property.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">⚖️</div>
+      <div class="card-header-text">
+        <div class="card-header-title">The $1,000 Rule — Critical</div>
+        <div class="card-header-sub">California law you must know</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div><strong>No single job — including all add-ons combined — can total $1,000 or more.</strong> This is a California law. We are not a licensed contractor. The legal limit for unlicensed work is under $1,000 total per job. If a customer wants more work that would push the total over $1,000, you must stop, call Hannah, and we will schedule it as a separate job on a different day.</div>
+      </div>
+      <p>This is not optional. Violating this rule puts the entire business at legal risk.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 1 – SAFETY ══════════════════════════════════ -->
+<div class="module" id="module-1">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 01</div>
+    <div class="module-title">Safety First — Always</div>
+    <div class="module-desc">Pressure washing looks simple, but the equipment and chemicals can cause serious injury. Know these rules before you touch any gear.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🧤</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Personal Protective Equipment (PPE)</div>
+        <div class="card-header-sub">Wear all of this on every job, every time</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div>A pressure washer at 3,000–4,000 PSI can cut through skin, muscle, and bone. This is not exaggeration. These injuries look like small cuts at first but cause serious tissue damage. Never point the wand at yourself or anyone else — ever.</div>
+      </div>
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Safety Goggles or Face Shield</div>
+            <div class="step-detail">Water and chemical spray ricochets constantly. Your eyes need full protection, not just sunglasses. Goggles must seal around your eyes.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Waterproof Gloves</div>
+            <div class="step-detail">Chemical-resistant gloves for mixing chemicals. Heavy work gloves while operating the wand. Chemicals can burn and irritate skin even if they feel mild at first.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Rubber-Soled, Closed-Toe Boots</div>
+            <div class="step-detail">No sneakers, flip flops, or sandals. Wet concrete is slippery. Your feet can also be in the path of a spray angle if you slip. Steel-toed boots are ideal.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Ear Protection</div>
+            <div class="step-detail">Gas pressure washers run at 85–95 dB — well above the safe exposure threshold. Wear foam earplugs or ear muffs on gas-engine jobs, especially those over 30 minutes.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Long Pants</div>
+            <div class="step-detail">Protects your legs from chemical splash and debris kicked up at high pressure. Denim or heavy-duty work pants preferred.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">⚡</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Pressure Washer Safety Rules</div>
+        <div class="card-header-sub">Know these cold before touching the machine</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li><strong>Never point the wand at a person, animal, or vehicle glass.</strong> Treat it like a loaded firearm when it's pressurized.</li>
+        <li><strong>Always squeeze the trigger before starting the machine</strong> to release pressure in the line. Never start a pressurized machine.</li>
+        <li><strong>Keep fingers away from nozzle tips</strong> — even when the machine is off, the line can hold residual pressure.</li>
+        <li><strong>Never operate near open electrical panels, outlets, or junction boxes.</strong> Water + electricity = electrocution risk.</li>
+        <li><strong>Never kink the high-pressure hose</strong> — this can cause sudden failure and the line can whip dangerously.</li>
+        <li><strong>Never run the machine without water flowing through it.</strong> This will damage the pump in minutes ("dry firing").</li>
+        <li><strong>Turn off the machine, not just the trigger,</strong> when switching nozzles or walking with the wand.</li>
+        <li><strong>Keep children and pets away</strong> from the work area at all times. Ask the customer to bring them inside before starting.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🧪</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Chemical Safety Rules</div>
+        <div class="card-header-sub">Bleach-based solutions require special handling</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div><strong>Never mix bleach with ammonia, vinegar, or other cleaners.</strong> This creates chlorine gas, which can seriously injure or kill you.</div>
+      </div>
+      <ul>
+        <li>Always add <strong>bleach to water</strong>, never water to bleach (reduces splash risk).</li>
+        <li>Mix chemicals in a <strong>ventilated area</strong> — not in a closed trailer or garage.</li>
+        <li>If chemicals contact your eyes: <strong>flush with water for 15 minutes</strong> and call 911 if burning continues.</li>
+        <li>If chemicals contact skin: rinse with water immediately.</li>
+        <li>Keep chemical containers sealed and upright in the vehicle.</li>
+        <li><strong>Never smoke</strong> while handling chemicals or near the machine.</li>
+        <li>Keep a gallon of clean water on the truck for emergency rinse.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🐝</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Stinging Insects & Eave Hazards</div>
+        <div class="card-header-sub">One of the most common job-site safety issues</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Elk Grove homes — especially those with mature landscaping and older eaves — frequently have wasp, yellow jacket, or hornet nests tucked under eaves, in soffit vents, and along fascia boards. These are most active <strong>June through October</strong>. This is not rare — you will encounter this regularly.</p>
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div><strong>Never spray water or chemicals at or near an active nest.</strong> High-pressure water will trigger an immediate swarm. Back away slowly, turn off the machine, and tell the customer. Full step-by-step protocol is in the Services → Full Estate → Eave Hazards section.</div>
+      </div>
+      <h4>Quick ID Guide</h4>
+      <ul>
+        <li><strong>🟡 Paper wasps</strong> — Open honeycomb umbrella shape under eaves. 3–6 inches. Very common. Aggressive if disturbed.</li>
+        <li><strong>⚠️ Yellow jackets</strong> — Often hidden inside soffit voids. You see them flying in/out of a hole. Extremely aggressive.</li>
+        <li><strong>⚫ Bald-faced hornets</strong> — Large gray football-shaped papery nest. Call the job off if you find one.</li>
+        <li><strong>🍯 Honeybees</strong> — Wax comb, high bee traffic near a gap. Do NOT disturb. Call a beekeeper.</li>
+        <li><strong>🪨 Mud daubers</strong> — Small mud tubes on walls. Not aggressive. Ask customer if they want them brushed off.</li>
+        <li><strong>🐦 Bird nests</strong> — Active nests with eggs or chicks in soffit vents are federally protected. Do not spray.</li>
+      </ul>
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>If you are stung and feel throat tightening, difficulty breathing, or dizziness — <strong>call 911 immediately.</strong> Always carry antihistamine on the truck. If you are known to be allergic, carry an EpiPen.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🌊</div>
+      <div class="card-header-text">
+        <div class="card-header-title">California Water Runoff Rules</div>
+        <div class="card-header-sub">We are legally required to follow these</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>California law (Senate Bill 205) prohibits wash water from flowing into storm drains untreated. This is one of our key competitive differentiators — we are compliant and other operators often aren't.</p>
+      <ul>
+        <li><strong>Before starting any job,</strong> locate all storm drain covers on the driveway, curb, or nearby gutter. Cover them with drain plugs or sandbags.</li>
+        <li>Direct wash water toward grass, dirt, or a collection area whenever possible.</li>
+        <li>For jobs near gutters leading directly to storm drains, use a wet/dry vac or squeegee to direct runoff away.</li>
+        <li>Chemical-heavy water (especially bleach solutions) must never run into drains.</li>
+        <li><strong>Always note in job photos</strong> that drain covers were used. This protects us legally.</li>
+      </ul>
+      <div class="alert alert-info">
+        <div class="alert-icon">ℹ️</div>
+        <div>We bring drain covers (rubber drain plugs or sandbags) on every job. They live in the trailer. Check before leaving — they are required equipment.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 2 – EQUIPMENT ══════════════════════════════════ -->
+<div class="module" id="module-2">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 02</div>
+    <div class="module-title">Know Your Equipment</div>
+    <div class="module-desc">You need to know what every piece of equipment does, why it exists, and how to use it safely before your first job.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">💧</div>
+      <div class="card-header-text">
+        <div class="card-header-title">The Pressure Washer</div>
+        <div class="card-header-sub">Your main tool — know it inside and out</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>A pressure washer is a pump that takes water from a garden hose and forces it through a small nozzle tip at high velocity. The result is a powerful stream of water that strips away dirt, algae, mold, and stains from hard surfaces.</p>
+      <h4>Key Specs to Know</h4>
+      <ul>
+        <li><strong>PSI (Pounds per Square Inch):</strong> How hard the water hits. Higher PSI = more cutting power. Our machine runs at 3,000–4,000 PSI.</li>
+        <li><strong>GPM (Gallons per Minute):</strong> How much water flows. Higher GPM = faster rinsing and more total cleaning power. We run ~4 GPM.</li>
+        <li><strong>Hot water vs. Cold water:</strong> We use cold water. Hot water machines are for commercial/industrial use. Cold water works great for residential jobs with the right chemicals.</li>
+      </ul>
+      <h4>Starting the Machine</h4>
+      <ol style="padding-left:16px; margin-bottom:10px;">
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Connect the garden hose (water supply) to the inlet.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Connect the high-pressure hose to the pump outlet.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Connect the wand to the high-pressure hose.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Turn on the water supply FIRST. Let it flow through the system.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Squeeze the trigger to release air, then release.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Start the engine (pull cord for gas; switch for electric).</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">You're ready. Never let it idle without pulling the trigger for more than 2 minutes — builds heat in the pump.</li>
+      </ol>
+      <h4>Shutting Down</h4>
+      <ol style="padding-left:16px;">
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Turn off the engine.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Turn off the water supply.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Squeeze trigger to release remaining pressure in the line.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Disconnect hoses. Drain them.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🎯</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Nozzle Tips — The Most Important Choice You Make</div>
+        <div class="card-header-sub">Using the wrong nozzle can destroy surfaces</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Nozzle tips control the spray angle and therefore the pressure concentration. The color coding is universal across brands. <strong>The wrong nozzle on the wrong surface causes irreversible damage.</strong></p>
+      <div class="nozzle-grid">
+        <div class="nozzle-card n-red">
+          <div class="nozzle-color">🔴</div>
+          <div class="nozzle-degree">0°</div>
+          <div class="nozzle-use">Pin-point stream. Extremely dangerous. Can etch concrete, strip wood, cut skin. <strong>Almost never use.</strong> Only for stubborn rust on industrial metal.</div>
+        </div>
+        <div class="nozzle-card n-yellow">
+          <div class="nozzle-color">🟡</div>
+          <div class="nozzle-degree">15°</div>
+          <div class="nozzle-use">Narrow fan. High power. For tough concrete stains, oil spots, heavy buildup. Keep moving — don't hold in one spot.</div>
+        </div>
+        <div class="nozzle-card n-green">
+          <div class="nozzle-color">🟢</div>
+          <div class="nozzle-degree">25°</div>
+          <div class="nozzle-use"><strong>Most common.</strong> General purpose cleaning. Driveways, walkways, patios, steps. Good power with less risk of etching.</div>
+        </div>
+        <div class="nozzle-card n-white">
+          <div class="nozzle-color">⚪</div>
+          <div class="nozzle-degree">40°</div>
+          <div class="nozzle-use">Wide fan. Lower pressure. For delicate surfaces: painted wood, siding, fence boards, outdoor furniture, vehicles.</div>
+        </div>
+        <div class="nozzle-card n-black">
+          <div class="nozzle-color">⚫</div>
+          <div class="nozzle-degree">65° / Low</div>
+          <div class="nozzle-use">Very low pressure soap tip. Used for applying chemical solutions. Never rinse with black tip — pressure is too low.</div>
+        </div>
+        <div class="nozzle-card n-turbo">
+          <div class="nozzle-color">🌀</div>
+          <div class="nozzle-degree">Turbo</div>
+          <div class="nozzle-use">Rotary 0° nozzle — spins at high speed to cover more area. More power than 25°. For stubborn concrete and grease. <strong>Never on wood or painted surfaces.</strong></div>
+        </div>
+      </div>
+      <div class="alert alert-danger" style="margin-top:12px;">
+        <div class="alert-icon">🚨</div>
+        <div>When in doubt, <strong>start with a wider (lower-pressure) nozzle</strong> from further away and work closer only if needed. You cannot undo surface damage.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🔄</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Surface Cleaner Attachment</div>
+        <div class="card-header-sub">Your best friend for flat surfaces</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>The surface cleaner is a round spinning attachment (about 16–20 inches wide) that connects to the wand instead of a nozzle. Inside are two rotating nozzles that spin rapidly, cleaning evenly in a circular pattern.</p>
+      <h4>Why it matters</h4>
+      <ul>
+        <li>Cleans 10x faster than a wand on driveways and patios</li>
+        <li>Eliminates "zebra stripes" (uneven lines from wand cleaning)</li>
+        <li>Keeps water contained — less splash and overspray</li>
+        <li>Creates a professional, streak-free result</li>
+      </ul>
+      <h4>How to Use It</h4>
+      <ol style="padding-left:16px;">
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Connect to the wand in place of the nozzle tip.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Hold the housing flat and level, about 1–2 inches off the surface.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Move in slow, overlapping passes — like mowing a lawn.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">Don't push hard into the surface. Let the pressure do the work.</li>
+        <li style="font-size:12px; color:var(--text-light); margin-bottom:5px;">The edges won't be reached by the cleaner — use the wand with a 25° tip to clean along edges and corners.</li>
+      </ol>
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>Surface cleaner is for <strong>hard flat surfaces only</strong>: concrete, pavers, brick. Never use on wood decks, painted surfaces, or soft materials. It will damage them.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">💦</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Soft Wash System (12V)</div>
+        <div class="card-header-sub">For house exteriors and delicate surfaces</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>The soft wash system is a separate, low-pressure pump (12 volt, battery-powered) that delivers chemical solutions at very low pressure — around 60 PSI or less. This is how we clean house exteriors, stucco, vinyl, painted surfaces, and roofs without damage.</p>
+      <div class="alert alert-info">
+        <div class="alert-icon">ℹ️</div>
+        <div>Think of the soft wash system like a high-powered garden sprayer. It doesn't blast — it soaks. The chemical does the work, not the pressure.</div>
+      </div>
+      <h4>When to Use Soft Wash vs. Pressure Washer</h4>
+      <div class="table-scroll">
+        <table class="chem-table">
+          <tr><th>Situation</th><th>Use</th></tr>
+          <tr><td>Concrete driveway, walkway, patio</td><td>Pressure washer</td></tr>
+          <tr><td>Brick, pavers</td><td>Pressure washer (lower PSI)</td></tr>
+          <tr><td>Stucco house exterior</td><td>Soft wash only</td></tr>
+          <tr><td>Vinyl siding</td><td>Soft wash only</td></tr>
+          <tr><td>Wood deck or fence</td><td>Soft wash or 40° tip</td></tr>
+          <tr><td>Painted surfaces</td><td>Soft wash only</td></tr>
+          <tr><td>Tile roof</td><td>Soft wash only</td></tr>
+          <tr><td>Windows (exterior)</td><td>Soft wash or low-pressure wand</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🔌</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Other Equipment on the Truck</div>
+        <div class="card-header-sub">What everything is and what it's for</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li><strong>50–100 ft pressure hose:</strong> The high-pressure line from machine to wand. Handle with care — kinks can cause it to burst or fail. Roll it up properly after use.</li>
+        <li><strong>Garden hose (water supply):</strong> Connects from customer's outdoor spigot to the machine inlet. Bring your own — never assume customer has one long enough.</li>
+        <li><strong>Chemical injector (downstream):</strong> A small in-line device on the hose that draws chemicals from a bucket when the black soap tip is attached. This is how we apply cleaning solutions.</li>
+        <li><strong>Spray tips / nozzle set:</strong> Always kept in a labeled case. Inspect for clogs before use.</li>
+        <li><strong>Drain covers / sandbags:</strong> Mandatory for every job. Cover storm drain openings before starting.</li>
+        <li><strong>Wet/dry vac (optional):</strong> For directing runoff on jobs near storm drains.</li>
+        <li><strong>Tarps or plastic sheeting:</strong> For covering plants, outdoor furniture, A/C units, and cars from chemical overspray.</li>
+        <li><strong>Stiff deck brush:</strong> For scrubbing before rinsing on heavy stains.</li>
+        <li><strong>Squeegee:</strong> For directing water and final cleanup.</li>
+        <li><strong>First aid kit:</strong> Always on the truck.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 3 – CHEMICALS ══════════════════════════════════ -->
+<div class="module" id="module-3">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 03</div>
+    <div class="module-title">Chemicals & Solutions</div>
+    <div class="module-desc">We use eco-friendly, biodegradable products wherever possible. Knowing what to use and how much matters for results, safety, and compliance.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🌿</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Our Chemical Lineup</div>
+        <div class="card-header-sub">What we carry and why</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table class="chem-table">
+          <tr>
+            <th>Chemical</th>
+            <th>Common Name</th>
+            <th>What it Does</th>
+            <th>Eco?</th>
+          </tr>
+          <tr>
+            <td><strong>Sodium Hypochlorite (SH)</strong><br>3–6% dilution</td>
+            <td>Pool bleach / house wash mix</td>
+            <td>Kills algae, mold, mildew, lichen, bacteria on contact. The backbone of soft washing.</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Elemonator or Simple Wash</strong></td>
+            <td>Surfactant / soap</td>
+            <td>Adds "dwell time" — helps solution cling to vertical surfaces instead of running off. Boosts cleaning power. Citrus-based, biodegradable.</td>
+            <td><span class="eco-badge">Eco ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>F9 BARC</strong></td>
+            <td>Concrete degreaser / rust remover</td>
+            <td>Lifts oil, rust, battery acid, and metal stains from concrete. Citrus-acid base. Apply, dwell, agitate, rinse.</td>
+            <td><span class="eco-badge">Eco ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Purple Power or Mean Green</strong></td>
+            <td>Degreaser</td>
+            <td>For oil and grease stains on driveways. Budget-friendly, widely available, biodegradable formulas available.</td>
+            <td><span class="eco-badge">Eco ✓ (bio formula)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Simple Green Concrete Cleaner</strong></td>
+            <td>General concrete cleaner</td>
+            <td>Biodegradable, non-corrosive, safe for landscaping runoff. Good for general concrete cleaning without SH.</td>
+            <td><span class="eco-badge">Eco ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Wet & Forget Outdoor</strong></td>
+            <td>Post-treatment spray</td>
+            <td>Applied after cleaning. Leaves a residue that inhibits future algae/mold regrowth for months. Biodegradable.</td>
+            <td><span class="eco-badge">Eco ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bin Blast or similar bin cleaner</strong></td>
+            <td>Garbage bin deodorizer/sanitizer</td>
+            <td>Enzyme-based, biodegradable sanitizer for garbage cans. No SH needed for bins.</td>
+            <td><span class="eco-badge">Eco ✓</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🧮</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Mixing Ratios — Simple Rules</div>
+        <div class="card-header-sub">Always measure. Never guess.</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>Always add <strong>bleach to water</strong>. Never add water to bleach. Mix in a ventilated outdoor area. Wear gloves and goggles.</div>
+      </div>
+      <h4>House Wash Mix (Soft Wash)</h4>
+      <div class="highlight-box">
+        <p>For a 5-gallon mix tank: <strong>1 gallon SH (10%) + 4 gallons water + 2–3 oz surfactant</strong><br>
+        Results in ~2% SH solution. This is the standard house wash mix for stucco, vinyl, and painted surfaces in Elk Grove.</p>
+      </div>
+      <h4>Heavy Mold / Algae Boost</h4>
+      <div class="highlight-box">
+        <p>Increase to <strong>2 gallons SH + 3 gallons water + 3 oz surfactant</strong> (~3–4% solution). Use only on concrete or brick — never on stucco at this concentration.</p>
+      </div>
+      <h4>Pre-Treatment Concrete</h4>
+      <div class="highlight-box">
+        <p>For concrete pre-treatment before surface cleaning: Use downstream injector with <strong>straight Simple Green Concrete Cleaner</strong> or a light SH mix (1 cup SH per gallon of water). Apply via black soap tip, let dwell 5–10 minutes, then surface clean and rinse.</p>
+      </div>
+      <h4>Oil / Grease Stain</h4>
+      <div class="highlight-box">
+        <p>Apply <strong>undiluted degreaser</strong> (F9 BARC or Purple Power) directly to stain. Agitate with stiff brush. Let dwell 5–10 minutes. Rinse with 15° or 25° nozzle or turbo nozzle.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🌱</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Protecting Plants and Landscaping</div>
+        <div class="card-header-sub">This is a differentiator — we protect what others don't</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Bleach-based solutions will burn or kill plants if they soak into roots or sit on leaves. Elk Grove homes have lots of landscaping — roses, ornamental grasses, citrus trees, succulents near driveways and patios.</p>
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Pre-wet all nearby plants</div>
+            <div class="step-detail">Before applying any chemical, use the garden hose to thoroughly wet down all vegetation within 6–8 feet of the work area. Wet plants absorb less chemical.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Cover sensitive plants</div>
+            <div class="step-detail">Use tarps or plastic sheeting to cover flower beds, rose bushes, and anything delicate near the work zone. Secure with small rocks or clips.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Post-rinse all plants after the job</div>
+            <div class="step-detail">After applying and rinsing chemicals, thoroughly rinse all plant material that may have been exposed. Use the garden hose — not the pressure washer — for plants.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Never spray toward drip irrigation emitters</div>
+            <div class="step-detail">High-pressure spray can dislodge or damage drip emitters. Point the wand away from irrigation heads in the ground.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 4 – ARRIVAL ══════════════════════════════════ -->
+<div class="module" id="module-4">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 04</div>
+    <div class="module-title">Job Site Arrival</div>
+    <div class="module-desc">The first 10 minutes of every job set the tone. Here's the standard process for arriving and setting up professionally.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🚗</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Arrival Checklist</div>
+        <div class="card-header-sub">Do this every single job, in this order</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Park professionally</div>
+            <div class="step-detail">Park in front of or near the property so the truck/trailer is visible. Never block a neighbor's driveway. The truck is a rolling billboard — keep it clean and positioned where people can see the logo.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Greet the customer</div>
+            <div class="step-detail">Always knock or ring the bell before starting — even if they said they wouldn't be home. Introduce yourself by name. Confirm what services are scheduled and ask if there's anything specific they want to point out.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Ask them to bring in pets and kids</div>
+            <div class="step-detail">"Before I get started, could you make sure any pets and kids are inside or away from the work area? The pressure washer is very loud and the water spray can reach further than you'd expect." Say it just like that.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Take before photos</div>
+            <div class="step-detail">Take at least 5–8 clear before photos of the full area to be cleaned. Get close-ups of any existing cracks, stains, or damage. These photos protect us legally and are used for marketing.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Walk the job area</div>
+            <div class="step-detail">Walk the entire area to be cleaned. Look for: cracks in concrete, loose pavers, old sealant, painted surfaces, delicate landscaping near work zone, electrical outlets outside, A/C units that need covering.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Locate and cover storm drains</div>
+            <div class="step-detail">Find all drain openings on or near the driveway and curb. Place drain covers or sandbags before any water hits the surface. Required by California law.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Connect water supply</div>
+            <div class="step-detail">Find the customer's outdoor spigot. Ask if it's okay to use their water (it always is — it's part of the job). Connect your garden hose and run it to the machine. Turn it on and check for leaks.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">Cover plants, cars, and furniture</div>
+            <div class="step-detail">Any vehicle in the driveway, outdoor furniture, A/C condenser units, and plants near the work zone should be covered with tarps or plastic sheeting before you apply chemicals or start washing.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">9</div>
+          <div class="step-content">
+            <div class="step-title">Put on all PPE</div>
+            <div class="step-detail">Goggles, gloves, boots, ear protection — all on before the machine starts. No shortcuts.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 5 – SERVICES ══════════════════════════════════ -->
+<div class="module" id="module-5">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 05</div>
+    <div class="module-title">Service Packages</div>
+    <div class="module-desc">Step-by-step instructions for each of our three core packages. Know these before your first job.</div>
+  </div>
+
+  <div class="section-label">Package 1 — $199 Starting</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">💧</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Basic Hydro Clean</div>
+        <div class="card-header-sub">Up to 1,000 sq ft • Driveway + walkway + entry</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-gold">1,000 sq ft max</span>
+        <span class="pill pill-blue">~1.5–2 hrs</span>
+        <span class="pill pill-green">$199 starting</span>
+      </div>
+      <p style="margin-top:10px;"><strong>What's included:</strong> Driveway, front walkway, front entry/steps. This is the bread-and-butter job — quick, focused, repeatable.</p>
+      <ul class="step-list" style="margin-top:12px;">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Complete the arrival checklist</div>
+            <div class="step-detail">Photos, drain covers, water connection, plant protection, PPE. See Module 04.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Clear the driveway</div>
+            <div class="step-detail">Ask the customer to move any vehicles, trash cans, pots, or decorations off the surface. Move anything remaining yourself (carefully) and ask where to put it.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Pre-wet the surface</div>
+            <div class="step-detail">Run the garden hose over the driveway to wet it down. This prevents chemical from soaking into dry concrete too fast and helps it spread evenly.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Apply pre-treatment (if needed)</div>
+            <div class="step-detail">For driveways with visible green algae, dark mold staining, or heavy buildup: attach black soap tip, fill downstream injector bucket with Simple Green Concrete Cleaner or light SH mix. Apply in overlapping passes. Let dwell 5–10 minutes. Don't let it dry.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Surface clean the driveway</div>
+            <div class="step-detail">Attach the surface cleaner. Start at the top (near garage) and work toward the street. Use slow, overlapping passes, each slightly overlapping the last. The surface cleaner should be 1–2 inches off the ground. Move steadily — don't rush or stop in one spot.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Detail driveway edges with wand</div>
+            <div class="step-detail">Switch to 25° green tip. Go along all edges, expansion joints, and corners that the surface cleaner couldn't reach. Keep the tip 6–8 inches off the surface and moving.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Clean the front walkway</div>
+            <div class="step-detail">Use surface cleaner if wide enough. Use wand with 25° tip for narrow paths. Pre-treat any green or black staining first. Work from the house outward toward the street.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">Clean entry steps and porch</div>
+            <div class="step-detail">For concrete steps: 25° wand, start at the top step and work down. For stamped concrete or pavers: use 40° tip with less pressure and test a corner first. Pay attention to the risers (vertical face of each step) — they collect mold.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">9</div>
+          <div class="step-content">
+            <div class="step-title">Final rinse of entire area</div>
+            <div class="step-detail">Do a slow, wide-pattern rinse (40° tip) over everything you cleaned. This removes any remaining loose debris and chemical residue. Start at the top and rinse downhill toward the street.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">10</div>
+          <div class="step-content">
+            <div class="step-title">Remove drain covers, inspect, photograph</div>
+            <div class="step-detail">Remove drain covers. Take 8–10 after photos. Walk the entire area looking for any missed spots, streaks, or areas to touch up. Note any new cracks or surface issues you found — tell the customer.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label">Package 2 — $399 Starting (Most Popular)</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">⭐</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Gold Standard</div>
+        <div class="card-header-sub">Up to 2,500 sq ft • Full exterior flatwork</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-gold">2,500 sq ft max</span>
+        <span class="pill pill-blue">~3–4 hrs</span>
+        <span class="pill pill-green">$399 starting</span>
+      </div>
+      <p style="margin-top:10px;"><strong>What's included:</strong> Everything in Basic plus patio/deck, side walkways, pool surround, eco pre-treatment, AND low-pressure soft washing for any delicate surfaces (specify to the customer: painted concrete, pavers, wood deck). Landscaping protection is included and expected.</p>
+      <div class="alert alert-info">
+        <div class="alert-icon">ℹ️</div>
+        <div>The Gold Standard uses the same steps as the Basic but covers more area. The key differences are: (1) you're also cleaning the backyard patio/pool area, (2) you apply eco pre-treatment to all surfaces, (3) delicate surfaces get soft wash treatment instead of pressure washing.</div>
+      </div>
+      <ul class="step-list" style="margin-top:12px;">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Do everything in Basic Hydro Clean steps 1–10 for front areas</div>
+            <div class="step-detail">Complete the full front driveway, walkway, and entry first.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Move to side walkways</div>
+            <div class="step-detail">Clean side walkways connecting front to back. Watch for gate hardware, landscape edging, and drip irrigation lines near the surface.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Set up back area — cover everything sensitive</div>
+            <div class="step-detail">In the backyard: cover the BBQ grill, patio furniture, plants in pots, and any outdoor electronics. Locate any backyard drains and cover them. A/C condenser units must be covered or worked around carefully.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Apply eco pre-treatment to all back surfaces</div>
+            <div class="step-detail">Use Simple Green Concrete Cleaner or a light SH mix via the downstream injector and black soap tip. Cover the full patio, pool deck, and deck surface evenly. Let dwell 5–10 minutes.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Hard surface areas: surface cleaner then edge detail</div>
+            <div class="step-detail">Concrete patio: surface cleaner in overlapping passes. Edge with 25° wand. For pool surrounds, work away from the pool — never spray directly into pool water.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Delicate surfaces: soft wash technique</div>
+            <div class="step-detail">For stamped concrete, pavers, painted concrete, or wood decking — switch to low pressure. Use the 40° tip or soft wash system. Apply SH mix at lower concentration. Rinse gently. Never concentrate stream in one spot on pavers or stamped concrete.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Post-rinse plants and pool area</div>
+            <div class="step-detail">Rinse all plant material thoroughly with the garden hose. Do a final rinse of the entire back area to clear chemical residue.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">After photos — front and back</div>
+            <div class="step-detail">Take comprehensive after photos of all cleaned areas. Get wide shots of the full space plus close-ups of any impressive transformations (green-to-clean contrast photos are our best marketing material).</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label">Package 3 — $849 Starting</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🏰</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Full Estate</div>
+        <div class="card-header-sub">Soft house wash + up to 1,500 sq ft flatwork</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-gold">House up to 2,000 sq ft</span>
+        <span class="pill pill-gold">+ 1,500 sq ft flatwork</span>
+        <span class="pill pill-blue">~4–6 hrs</span>
+        <span class="pill pill-green">$849 starting</span>
+      </div>
+      <div class="alert alert-warning" style="margin-top:10px;">
+        <div class="alert-icon">⚠️</div>
+        <div>The Full Estate includes a <strong>soft house wash</strong>. We say "soft wash" — never "pressure wash" — for the house exterior. Stucco, vinyl, and painted wood need low-pressure chemical cleaning, not high-pressure blasting. High pressure on a house exterior can force water behind siding and cause mold inside walls, or crack stucco.</div>
+      </div>
+      <h4>What's NOT included in the base price</h4>
+      <p>These must be quoted separately after inspection: fence faces, retaining walls, detached structures (garages, sheds), severe rust/oil/paint/gum removal, and heavy mold remediation.</p>
+      <ul class="step-list" style="margin-top:12px;">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Plan the job order: house first, flatwork second</div>
+            <div class="step-detail">Always wash the house exterior before cleaning flatwork. Chemical runoff from the house will drip onto the driveway and walkways — cleaning them first would mean cleaning them twice.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Inspect the house exterior — including the eaves</div>
+            <div class="step-detail">Walk around the entire house and look up at every eave, soffit, and fascia line before you set up. Look for: open windows, cracked stucco or paint, loose siding, vent covers that may need to be taped, exposed electrical boxes — AND any wasp/hornet nests, bird nests, or beehives. Close any open windows before applying solution. If you spot any pest or wildlife hazards, do NOT start the house wash — see the Eave Hazards guide below.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Pre-wet ALL landscaping around the house</div>
+            <div class="step-detail">Thoroughly soak all foundation planting, shrubs, trees within 8–10 feet of the house. This is especially important because house wash SH mix will be dripping down from the eaves and fascia.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Mix house wash solution and set up soft wash system</div>
+            <div class="step-detail">For standard stucco (most Elk Grove homes): 1 gallon SH (10%) + 4 gallons water + 2 oz surfactant. For heavy green algae on north-facing walls: 2 gallons SH + 3 gallons water + 3 oz surfactant.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Apply solution: bottom up, rinse top down</div>
+            <div class="step-detail">Apply the house wash solution from the bottom of the wall upward. This prevents streaking. Let it dwell 5–10 minutes — you'll see the green and black staining turn white/gray as it dies. Then rinse from the top down with low pressure.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Two-story homes — work safely</div>
+            <div class="step-detail">For two-story homes, the soft wash system's gun wand can typically reach eaves without a ladder if you use the extended reach tip. Never climb a ladder while operating the soft wash gun. Use a telescoping wand extension for upper floors. If a section genuinely cannot be reached safely, note it and tell Trent — do not improvise with a ladder and the pressure washer.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Rinse all plants again after house wash</div>
+            <div class="step-detail">Before moving to flatwork, thoroughly rinse all vegetation that may have received chemical overspray or drip. Don't skip this.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">Complete all flatwork</div>
+            <div class="step-detail">Now clean all included flatwork using the Basic/Gold Standard steps: driveway, walkways, and patio (up to 1,500 sq ft combined). The house wash chemical that dripped on these surfaces actually pre-treated them — good news.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🐝</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Eave Hazards — Hornets, Wasps, Bees & More</div>
+        <div class="card-header-sub">Stop work immediately if you find any of these</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div><strong>Never spray water or chemicals at or near an active nest.</strong> High-pressure water hitting a nest will trigger an immediate, aggressive swarm response. You will be stung — potentially many times. Some people have severe allergic reactions. This is a serious safety risk. Stop, back away calmly, and follow the steps below.</div>
+      </div>
+
+      <h4>What to Look For During Your Eave Walk-Around</h4>
+      <p>Always look up at the eaves, soffits, fascia boards, and any gaps in the roofline before starting a house wash. Common things you'll find on Elk Grove homes:</p>
+
+      <ul>
+        <li><strong>Paper wasp nests</strong> — Open honeycomb structure, umbrella-shaped, often gray or tan. Typically 3–6 inches wide. Found under eaves and on fascia boards. Very common in summer and fall in Elk Grove. <em>Aggressive when disturbed.</em></li>
+        <li><strong>Yellow jacket nests</strong> — Often hidden inside wall voids, soffit gaps, or hollow eave cavities. You may only see wasps flying in and out of a small hole. <em>Extremely aggressive. Can sting repeatedly.</em></li>
+        <li><strong>Mud dauber nests</strong> — Tubular mud cylinders, usually 1–2 inches long, clumped in small rows on walls or eaves. Generally not aggressive — mud daubers are solitary and rarely sting. But spray will knock the tubes down and make a mess. Ask the customer if they want them removed before you start.</li>
+        <li><strong>Aerial hornet nests (bald-faced hornets)</strong> — Large, paper-mâché looking gray football/teardrop shape, often 8–14 inches long. Sometimes high in eaves or nearby trees. <em>Very aggressive. Call it off if you find one of these.</em></li>
+        <li><strong>Honeybee hives</strong> — Wax comb structure, often in wall gaps, soffit voids, or tree cavities near the house. You'll hear buzzing and see high bee traffic. <em>Do NOT disturb. Bees are protected — call a beekeeper, not an exterminator.</em></li>
+        <li><strong>Bird nests in soffits or eave gaps</strong> — Straw/twig nests tucked into soffit vents or eave gaps. Many bird species (including common Elk Grove sparrows and swallows) are federally protected under the Migratory Bird Treaty Act while nesting. <em>Do not spray into or near an active nest with eggs or chicks.</em></li>
+        <li><strong>Wasp nests inside soffit vents</strong> — You'll see wasps entering and exiting a vent cover repeatedly. The nest is inside. Do not spray the vent.</li>
+      </ul>
+
+      <h4>What To Do When You Find an Active Nest or Hive</h4>
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Back away slowly and calmly</div>
+            <div class="step-detail">Don't swat, don't run, don't spray. Move slowly away from the nest area. Sudden movements and vibration (like the machine running) can trigger a defensive response even before you spray anything. Turn off the machine if it's already running.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Tell the customer immediately — show them photos</div>
+            <div class="step-detail">Knock on the door and let them know what you found. Take a photo first (from a safe distance — use your phone's zoom). Say: "I found what looks like a [wasp/hornet/bee] nest up under your eave on the [north/south/etc.] side. I can't safely wash that section until it's been dealt with — I don't want to trigger a swarm near your home. Here's what I'd suggest..."</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Decide: skip that section, or pause the job</div>
+            <div class="step-detail">If the nest is in one small corner and you can safely clean all other areas while keeping a wide berth (10+ feet), you can complete the rest of the job and skip that section. Adjust the invoice accordingly and note what was skipped and why. If the nest is large, centrally located, or near the only access path — pause the full house wash, complete the flatwork instead, and reschedule the house wash after they've had it treated.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Call Hannah to adjust the invoice</div>
+            <div class="step-detail">Hannah will prorate the job based on what was completed. We never charge full price for work we didn't do — even if the hazard wasn't our fault. This is the right thing to do and customers remember it.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Recommend a pest control company</div>
+            <div class="step-detail">Have a name ready. Suggest the customer call a local pest control service to treat the nest (or a beekeeper for honeybees). Once the nest is treated and gone, we can reschedule the remaining section. Offering to reschedule proactively — "I'll have Hannah follow up in two weeks to finish the job once it's treated" — is excellent customer service.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+
+      <h4>If You Get Stung</h4>
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div>If you are stung and experience any of the following: difficulty breathing, throat tightening, dizziness, rapid heartbeat, hives spreading across the body — <strong>call 911 immediately.</strong> This is anaphylaxis and is life-threatening. Do not wait to see if it gets better.</div>
+      </div>
+      <ul>
+        <li>For a normal sting (pain, local swelling only): remove the stinger by scraping sideways with a fingernail or card — never pinch or squeeze it. Apply ice or cold water. Take an antihistamine (Benadryl) if available on the truck.</li>
+        <li>Multiple stings (10+) should be evaluated by a doctor even without severe symptoms.</li>
+        <li>Keep a basic first aid kit with antihistamine on the truck at all times.</li>
+        <li>If you know you are allergic to stings, carry an EpiPen and make sure Trent and Hannah know about it.</li>
+      </ul>
+
+      <h4>Other Eave & High-Area Hazards</h4>
+      <ul>
+        <li><strong>Loose or rotted fascia boards:</strong> If you see soft, spongy, or crumbling wood at the eave line, note it for the customer. Don't spray directly at it — the force can break loose sections off.</li>
+        <li><strong>Wasp-damaged or pest-damaged soffits:</strong> Holes or gaps in soffit panels sometimes indicate a nest inside the void. If wasps are entering through a hole, treat it like an active nest.</li>
+        <li><strong>Spider webs and egg sacs:</strong> Large funnel webs or brown widow egg sacs (spiky white balls) can be knocked down with a long-handled brush before washing. Brown widows are common in Elk Grove and are venomous — don't grab webs or egg sacs by hand. Wear gloves.</li>
+        <li><strong>Bat roost signs (droppings on the wall below a gap):</strong> Bats roost in eave gaps and attic vents. They are protected by California law. Do not spray into or seal any gap where bats are roosting. Tell the customer and move on.</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════ MODULE 6 – ADD-ONS ══════════════════════════════════ -->
+<div class="module" id="module-6">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 06</div>
+    <div class="module-title">Add-On Services</div>
+    <div class="module-desc">Add-ons increase revenue per job significantly. Know how to do each one and always remember: the total job must stay under $1,000.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🗑️</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Garbage Bin Cleaning</div>
+        <div class="card-header-sub">Highest conversion rate of all add-ons</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-green">$25 add-on</span>
+        <span class="pill pill-blue">~10 min per bin</span>
+        <span class="pill pill-gold">Best upsell</span>
+      </div>
+      <p style="margin-top:8px;">Garbage bins are disgusting — most people have never cleaned the inside of theirs. This is a fast, high-value add-on that generates incredible word-of-mouth.</p>
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Tip the bin on its side</div>
+            <div class="step-detail">Lay the bin on its side on the driveway (away from storm drains). This lets water drain out rather than pool inside.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Pre-spray inside with bin cleaner solution</div>
+            <div class="step-detail">Apply enzyme-based bin cleaner (Bin Blast or similar) inside the bin. Let dwell 2–3 minutes. The enzymes break down organic material and odors.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Rinse with 40° nozzle</div>
+            <div class="step-detail">Use the 40° (white) tip at mid pressure — enough to blast out debris without damaging the bin. Rinse inside, outside, lid, and wheels.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Final deodorizer spray</div>
+            <div class="step-detail">Spray a light mist of citrus deodorizer inside the bin after rinsing. Customers love the clean smell when they open the lid.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🍂</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Gutter Cleaning</div>
+        <div class="card-header-sub">$95 add-on — single story only</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-green">$95 add-on</span>
+        <span class="pill pill-blue">~30–45 min</span>
+        <span class="pill pill-red">Single story only</span>
+      </div>
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div>Gutter cleaning requires a ladder. <strong>Never stand on a ladder while operating any pressurized equipment.</strong> All gutter work is done by hand — scoop debris, then rinse. Two-story gutters are out of scope for our current operation and should not be offered.</div>
+      </div>
+      <ul class="step-list" style="margin-top:10px;">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Lay a tarp below the gutter section you're cleaning</div>
+            <div class="step-detail">Gutter debris is wet, heavy, and dirty. Put a tarp on the landscaping or concrete below to catch it. Do this section by section.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Scoop debris by hand (gloves on)</div>
+            <div class="step-detail">Use a gutter scoop or gloved hand to remove leaves, decomposed material, granules, and debris. Bag it up — don't leave it in the yard.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Flush the gutter and downspout</div>
+            <div class="step-detail">Descend the ladder. Use the garden hose (not pressure washer) to flush water from the high end of the gutter toward the downspout. Watch the downspout outlet — it should flow freely. If it's clogged, use a plumber's snake or flush from the bottom up.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Tell the customer what you found</div>
+            <div class="step-detail">If gutters have sagging sections, separated joints, rust holes, or loose brackets — mention it. You don't fix it (out of scope), but noting it is good service and builds trust.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🪑</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Outdoor Furniture Cleaning</div>
+        <div class="card-header-sub">$30 add-on</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-green">$30 add-on</span>
+        <span class="pill pill-blue">~15–20 min</span>
+      </div>
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>Always ask about the furniture material before cleaning. Wicker, teak, cushions, and fabric require different approaches. Never use high pressure on furniture.</div>
+      </div>
+      <ul>
+        <li><strong>Plastic/resin chairs and tables:</strong> 40° tip at medium distance. SH mix with surfactant works great on mold/mildew. Rinse thoroughly.</li>
+        <li><strong>Metal (aluminum, wrought iron):</strong> 40° tip. Avoid harsh chemicals — Simple Green is fine. Dry quickly to prevent water spots.</li>
+        <li><strong>Teak or wood:</strong> Low pressure only. No SH. Use wood-safe soap and 40° tip from 18+ inches away. Never turbo nozzle on wood.</li>
+        <li><strong>Cushions:</strong> We do not clean fabric cushions. Note this to the customer upfront — they can be set aside.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🪟</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Window Exterior Cleaning</div>
+        <div class="card-header-sub">$65 add-on</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="pill pill-green">$65 add-on</span>
+        <span class="pill pill-blue">~20–30 min</span>
+      </div>
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div><strong>Never use a pressure washer on windows.</strong> The force will crack or break glass and force water behind window seals, causing interior water damage.</div>
+      </div>
+      <ul>
+        <li>Use the soft wash system at lowest pressure setting OR a garden hose with a spray nozzle.</li>
+        <li>Apply window-safe cleaning solution (diluted dish soap or a streak-free glass cleaner) via soft brush or applicator.</li>
+        <li>Rinse gently with the garden hose from top to bottom.</li>
+        <li>Use a squeegee for a streak-free finish on larger panes.</li>
+        <li>Wipe frames and sills with a microfiber cloth.</li>
+        <li>This add-on covers ground-floor/reachable windows only. Second-story requires an extension pole kit.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 7 – SURFACES ══════════════════════════════════ -->
+<div class="module" id="module-7">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 07</div>
+    <div class="module-title">Surface Types</div>
+    <div class="module-desc">Different surfaces need different pressure, nozzles, and chemicals. Using the wrong approach can permanently damage a surface.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🛤️</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Concrete (Standard)</div>
+        <div class="card-header-sub">The most common surface in Elk Grove</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Poured concrete driveways, walkways, patios, and pool surrounds make up 80%+ of your jobs. Elk Grove homes typically have standard broom-finish concrete in front, and either concrete or pavers in the back.</p>
+      <div class="table-scroll">
+        <table class="chem-table">
+          <tr><th>Spec</th><th>Value</th></tr>
+          <tr><td>PSI</td><td>2,500–3,500 PSI</td></tr>
+          <tr><td>Nozzle</td><td>25° green or surface cleaner</td></tr>
+          <tr><td>Distance</td><td>6–10 inches from surface</td></tr>
+          <tr><td>Chemical</td><td>SH mix or Simple Green pre-treatment</td></tr>
+        </table>
+      </div>
+      <h4>Common Concrete Issues in Elk Grove</h4>
+      <ul>
+        <li><strong>Green algae:</strong> Very common on north-facing driveways and shaded walkways. SH pre-treatment kills it quickly — let it turn brown/gray before rinsing.</li>
+        <li><strong>Black mold staining:</strong> Common in Elk Grove's damp winters. Needs higher SH concentration and longer dwell time.</li>
+        <li><strong>Rust stains:</strong> From sprinkler water hitting concrete (very common in Elk Grove — high mineral content water). Use F9 BARC citric acid treatment. Do NOT use bleach on rust — it makes it worse.</li>
+        <li><strong>Efflorescence (white chalky deposits):</strong> Mineral salt deposits from water seeping through concrete. Use a diluted muriatic acid solution or Efflo-Away cleaner. Rinse thoroughly.</li>
+        <li><strong>Oil/grease stains:</strong> From cars. Use degreaser (Purple Power or F9 BARC). Apply undiluted, agitate, dwell 10 minutes, turbo nozzle rinse.</li>
+        <li><strong>Tire marks:</strong> From pulling in/out. Often come up with turbo nozzle + degreaser pretreatment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🧱</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Pavers (Concrete & Brick)</div>
+        <div class="card-header-sub">Require extra care — joint sand can be displaced</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Pavers are common in Elk Grove patios, pool surrounds, and some driveways. They look great but require careful cleaning — too much pressure dislodges the sand in the joints between pavers, which causes them to shift and become unstable.</p>
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>Inspect the joint sand before cleaning. If it's already low or missing, <strong>tell the customer</strong> before you start. Cleaning may cause further joint sand loss, which is a pre-existing issue — not caused by us. Document this in your before photos.</div>
+      </div>
+      <div class="table-scroll">
+        <table class="chem-table">
+          <tr><th>Spec</th><th>Value</th></tr>
+          <tr><td>PSI</td><td>1,500–2,000 PSI (reduce from normal)</td></tr>
+          <tr><td>Nozzle</td><td>40° white tip or surface cleaner at increased height</td></tr>
+          <tr><td>Distance</td><td>12–18 inches from surface</td></tr>
+          <tr><td>Chemical</td><td>Simple Green or light SH mix</td></tr>
+        </table>
+      </div>
+      <ul>
+        <li>Move the surface cleaner faster than on concrete — do not hover.</li>
+        <li>Keep the wand moving and angled at 30–45° to the surface, not straight down.</li>
+        <li>After cleaning, the customer may need to re-sand the joints (polymeric sand). That's not our service — but mentioning it is great customer service.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🪵</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Wood Decks & Fences</div>
+        <div class="card-header-sub">Low pressure or you'll destroy the wood fibers</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div>High pressure on wood causes "fuzzing" — the wood fibers splinter and lift, creating a rough, damaged surface that cannot be repaired. A pressure-washed deck that's been damaged will need sanding or replacement. <strong>Always use low pressure on wood.</strong></div>
+      </div>
+      <div class="table-scroll">
+        <table class="chem-table">
+          <tr><th>Spec</th><th>Value</th></tr>
+          <tr><td>PSI</td><td>500–1,200 PSI maximum</td></tr>
+          <tr><td>Nozzle</td><td>40° white tip or soft wash system preferred</td></tr>
+          <tr><td>Distance</td><td>18–24 inches minimum</td></tr>
+          <tr><td>Chemical</td><td>Deck cleaner (sodium percarbonate-based) or light SH</td></tr>
+        </table>
+      </div>
+      <ul>
+        <li>Always test on an inconspicuous board first before cleaning the whole deck.</li>
+        <li>Spray with the grain, not across it.</li>
+        <li>Watch for split or cracked boards — the pressure can make existing cracks worse. Document in before photos.</li>
+        <li>After cleaning, suggest the customer reseal or restain (not our service, but it's good advice that builds trust).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🏠</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Stucco Exteriors</div>
+        <div class="card-header-sub">Most Elk Grove homes are stucco — know this well</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>The vast majority of homes in Elk Grove and Sacramento are finished with stucco — a textured cement-based coating applied over the framing. Stucco is porous and relatively brittle when old. High pressure water can crack it, gouge it, and force water behind it.</p>
+      <div class="alert alert-danger">
+        <div class="alert-icon">🚨</div>
+        <div>Never use a pressure washer directly on stucco. Soft wash only. The chemical does the work — not pressure.</div>
+      </div>
+      <ul>
+        <li>Standard SH house wash mix (1–2%) applied via soft wash wand is the correct method.</li>
+        <li>Check for any existing cracks before cleaning. Photograph them. Note them to the customer.</li>
+        <li>Rinse with the soft wash system at minimum pressure — just enough to flow the chemical off.</li>
+        <li>Water staining at the base of stucco walls is common in Elk Grove from sprinklers — SH mix handles this well.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🎨</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Stamped / Decorative Concrete</div>
+        <div class="card-header-sub">Common in Elk Grove patios — handle with care</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Stamped concrete looks like stone, brick, or tile but is still concrete — just textured and colored. Many Elk Grove homes have it in the backyard patio area. It often has a sealant coat on top.</p>
+      <div class="alert alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>High pressure can strip the sealant off stamped concrete, leaving dull patches. Always use lower pressure and ask if it's been recently sealed.</div>
+      </div>
+      <ul>
+        <li>40° nozzle, 12–18 inches from surface, slow passes.</li>
+        <li>SH pre-treatment works well for algae and mold in the pattern grooves.</li>
+        <li>Avoid turbo nozzle — it will strip sealant.</li>
+        <li>If the sealant is already peeling or flaking, document in before photos and note to customer. The cleaning may release more of it — that's a pre-existing condition.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 8 – ELK GROVE ══════════════════════════════════ -->
+<div class="module" id="module-8">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 08</div>
+    <div class="module-title">Elk Grove Local Knowledge</div>
+    <div class="module-desc">Elk Grove has specific climate patterns, home types, and common problems you'll see on every street. Know what to expect before you show up.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">☀️</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Elk Grove Climate & What It Does to Homes</div>
+        <div class="card-header-sub">Hot dry summers. Mild damp winters. This creates predictable patterns.</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Elk Grove gets 300+ days of sunshine, hot summers (often 100°F+), and relatively mild but damp winters. This creates a very specific cleaning cycle:</p>
+      <ul>
+        <li><strong>Summers (June–September):</strong> Dust and dirt buildup from heat and wind. Dried water stains from sprinkler systems. Dry algae/mold that hasn't grown yet. Driveways look dusty and dull but may not have biological growth yet.</li>
+        <li><strong>Fall (October–November):</strong> Leaves, debris, early mold starting on shaded areas. Best time to sell the Full Estate — customers want the property clean before holiday gatherings.</li>
+        <li><strong>Winter (December–February):</strong> Heaviest mold, algae, and lichen growth. North-facing surfaces collect the most. Gutters clog with leaf debris. This is the biggest demand season for our services — the houses look their worst.</li>
+        <li><strong>Spring (March–May):</strong> Post-rain cleanup season. Pollen, mold, winter staining. People are preparing their outdoor spaces. Great time for Gold Standard and membership upsells.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🏘️</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Common Home Types in Our Service Area</div>
+        <div class="card-header-sub">Anatolia, Stonelake, Laguna West, Heritage-Lakeside</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Elk Grove is predominantly <strong>1990s–2020s suburban tract housing</strong> — high quality, well-maintained neighborhoods. Here's what you'll typically encounter:</p>
+      <ul>
+        <li><strong>Single-story homes (1,200–2,000 sq ft):</strong> Most common. Standard stucco, concrete driveway, front walkway, backyard patio (often concrete or pavers). Classic Basic or Gold Standard jobs.</li>
+        <li><strong>Two-story homes (2,000–3,500 sq ft):</strong> Very common especially in Anatolia and Stonelake. High eaves and second-floor walls need soft wash with telescoping wand. Add-on for two-story surcharge applies to house wash only (Full Estate).</li>
+        <li><strong>Large estate homes (Del Webb, Heritage-Lakeside):</strong> 3-car garages, large driveways, big backyard patios. Full Estate + add-ons. These are your highest-value jobs. Many are occupied by active seniors who are home and very engaged — bring your A-game.</li>
+        <li><strong>HOA communities (Anatolia, Laguna Oaks):</strong> Homes look similar. Standards are maintained. Neighbors watch each other. One great job here can produce 3–4 referrals in the same day.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🔬</div>
+      <div class="card-header-text">
+        <div class="card-header-title">The Big 5 Problems You'll See Constantly</div>
+        <div class="card-header-sub">Recognize them and know the solution before the customer asks</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li>
+          <strong>🟢 Green Algae on North-Facing Concrete</strong><br>
+          <span style="font-size:12px;color:var(--text-light);">The north side of Elk Grove driveways and walkways get minimal direct sun. Algae loves this. It looks green, is slippery when wet, and is a safety hazard. SH pre-treatment followed by surface cleaner removes it completely. This is your #1 sales pitch — it's a safety issue, not just aesthetic.</span>
+        </li>
+        <hr>
+        <li>
+          <strong>🟤 Rust Stains from Sprinklers</strong><br>
+          <span style="font-size:12px;color:var(--text-light);">Elk Grove water has significant iron content. Sprinkler systems that hit driveways and sidewalks leave orange/brown rust stains over time. They're extremely common. F9 BARC is the correct treatment. Bleach makes rust worse — never use it on rust stains.</span>
+        </li>
+        <hr>
+        <li>
+          <strong>⚫ Black Mold on Pool Surrounds and Patios</strong><br>
+          <span style="font-size:12px;color:var(--text-light);">Backyard patios and pool decks collect black mold from winter moisture. It's especially bad on concrete that doesn't drain well or is in partial shade. Higher-concentration SH mix with longer dwell time handles it. Customers are often shocked by how good it looks after.</span>
+        </li>
+        <hr>
+        <li>
+          <strong>🛢️ Oil Stains on Driveways</strong><br>
+          <span style="font-size:12px;color:var(--text-light);">Almost every home with a car has oil or fluid stains. Fresh stains clean up well. Old, baked-in stains (years old) may improve but won't fully disappear — be honest with the customer upfront. Degreaser + turbo nozzle is the approach. Set realistic expectations.</span>
+        </li>
+        <hr>
+        <li>
+          <strong>⬜ Efflorescence (White Chalky Patches)</strong><br>
+          <span style="font-size:12px;color:var(--text-light);">Mineral salts leaching from concrete create white chalky stains. Very common near sprinkler-adjacent areas. Efflo-Away or diluted muriatic acid (carefully!) treats it. Standard SH wash won't remove it — know the difference.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">💧</div>
+      <div class="card-header-text">
+        <div class="card-header-title">Elk Grove Water Notes</div>
+        <div class="card-header-sub">Hard water affects your work</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Elk Grove's municipal water supply comes from the Sacramento River and groundwater sources. It has a relatively high mineral content (calcium and magnesium), meaning it's "hard water." This matters because:</p>
+      <ul>
+        <li>Hard water creates white mineral deposits (scale) on surfaces when it dries — especially on dark surfaces like stamped concrete and pavers.</li>
+        <li>Rinsing with hard water can leave a haze on surfaces if they dry too fast. On hot summer days (100°F+), rinse fast and from the shade side when possible.</li>
+        <li>The iron content is what causes those orange rust stains from sprinkler systems.</li>
+        <li>Your machine's pump and nozzle tips will accumulate mineral deposits over time — flush with clean water after every job and descale monthly.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 9 – WRAP UP ══════════════════════════════════ -->
+<div class="module" id="module-9">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 09</div>
+    <div class="module-title">Finishing the Job</div>
+    <div class="module-desc">The last 10 minutes of a job are just as important as the first. This is where you protect the company and create raving fans.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">✅</div>
+      <div class="card-header-text">
+        <div class="card-header-title">End-of-Job Checklist</div>
+        <div class="card-header-sub">Never leave a site without doing all of this</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Walk the entire job area one more time</div>
+            <div class="step-detail">Look for any missed spots, streaks, areas that need another pass, or debris left on the surface. Fix them before you tell the customer you're done.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Remove all tarps and covers</div>
+            <div class="step-detail">Put furniture back where it was. Remove drain covers and sandbags. Uncover plants and give them one more rinse with the garden hose if chemicals were used nearby.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Take after photos</div>
+            <div class="step-detail">At least 8–10 after photos from the same angles as the before photos. Get wide establishing shots and close-ups of the best transformation areas. These are marketing gold.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Break down equipment and load up</div>
+            <div class="step-detail">Drain and roll all hoses. Rinse the machine with clean water (runs water through the pump to flush chemicals). Secure all equipment in the trailer. Don't leave the machine running unattended.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Bring the customer out for the reveal</div>
+            <div class="step-detail">This is the moment. Walk them through the cleaned area. Point out what you did and why. If you noticed anything (cracks, mold spots, staining that needs further treatment), tell them in a helpful, non-alarmist way. "I wanted to let you know I noticed a couple of cracks in the driveway expansion joint — not from today, just existing. Good to keep an eye on."</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Ask for a Google review — right now</div>
+            <div class="step-detail">This is part of the job. Say: "If you're happy with the work today, would you mind leaving us a quick Google review? It makes a huge difference for our family business." Then send the Google review link via text from your phone. Strike while they're standing there happy.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Mention the membership</div>
+            <div class="step-detail">If they're not already a member: "We have a simple Gold Coast Partner membership — it's free to join, and you get 10% off every service starting with your next visit. Hannah can set that up for you. Want me to have her send you the details?" Keep it casual — not a hard sell.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">Send job photos to Hannah</div>
+            <div class="step-detail">Text or email before/after photos to Hannah same day. She needs them for: invoicing records, social media posting, and building our before/after portfolio. Include the address, date, and package type in the message.</div>
+          </div>
+          <div class="step-check" onclick="toggleCheck(this)"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-header-icon">🗣️</div>
+      <div class="card-header-text">
+        <div class="card-header-title">How to Talk to Customers</div>
+        <div class="card-header-sub">We are a premium brand — act like it</div>
+      </div>
+      <div class="card-toggle">▼</div>
+    </div>
+    <div class="card-body">
+      <p>Our brand is <strong>confident, approachable, and friendly</strong> — like a trusted local expert. We don't upsell aggressively. We don't make excuses. We don't talk trash about competitors.</p>
+      <h4>Do say:</h4>
+      <ul>
+        <li>"Let me take a look at that for you and let you know what we're dealing with."</li>
+        <li>"I want to make sure we set the right expectation on that — here's what you can expect."</li>
+        <li>"That stain has been there a while, but we'll give it our best shot."</li>
+        <li>"I noticed [issue]. I wanted to give you a heads up — that's not related to today's work."</li>
+      </ul>
+      <h4>Don't say:</h4>
+      <ul>
+        <li>"I don't know" — instead say: "Let me check with Trent/Hannah and get you an answer."</li>
+        <li>Anything negative about a competitor by name.</li>
+        <li>"That's not my job" — if a customer asks something outside scope, respond with "Let me connect you with Hannah and she can take care of that."</li>
+      </ul>
+      <div class="alert alert-info">
+        <div class="alert-icon">ℹ️</div>
+        <div>If a customer is unhappy with anything — don't argue. Say "I want to make this right. Let me get Hannah on the phone and we'll figure out the best solution." Then call Hannah immediately.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ MODULE 10 – QUIZ ══════════════════════════════════ -->
+<div class="module" id="module-10">
+  <div class="module-hero">
+    <div class="module-eyebrow">Module 10</div>
+    <div class="module-title">Knowledge Check</div>
+    <div class="module-desc">Answer all 8 questions correctly before your first solo job. You can retake this as many times as needed.</div>
+  </div>
+
+  <div style="padding: 12px 16px;">
+    <div class="quiz-question" id="q1">
+      <div class="quiz-q">1. A customer's property is on a street with a storm drain right at the curb. What must you do before turning on the water?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q1', false)">Start cleaning quickly so the runoff dries before reaching the drain</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q1', true)">Place drain covers or sandbags over the drain opening</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q1', false)">Only worry about drains on the driveway itself, not the curb</div>
+      </div>
+      <div class="quiz-feedback" id="q1-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q2">
+      <div class="quiz-q">2. A homeowner asks you to add gutter cleaning and window washing to a Full Estate job that's already at $860. What do you do?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q2', false)">Add both — the customer wants it and it's good for revenue</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q2', true)">Call Hannah immediately — adding those services would push the total over $1,000, which violates California law</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q2', false)">Only add whichever one fits under the $1,000 threshold</div>
+      </div>
+      <div class="quiz-feedback" id="q2-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q3">
+      <div class="quiz-q">3. You're about to clean a customer's stucco house exterior. Which method do you use?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q3', false)">Pressure washer with 25° green nozzle at full pressure</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q3', false)">Turbo nozzle to remove the algae quickly</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q3', true)">Soft wash system with diluted SH solution applied at low pressure</div>
+      </div>
+      <div class="quiz-feedback" id="q3-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q4">
+      <div class="quiz-q">4. You notice a large orange-brown rust stain on a driveway from the sprinkler system. What's the correct treatment?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q4', false)">Apply SH bleach solution and pressure wash — bleach kills everything</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q4', true)">Apply F9 BARC citric acid-based rust remover, dwell, agitate, rinse</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q4', false)">Use the turbo nozzle at close range to blast it off</div>
+      </div>
+      <div class="quiz-feedback" id="q4-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q5">
+      <div class="quiz-q">5. What nozzle color do you use for most residential concrete cleaning?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q5', false)">Red (0°) — most powerful</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q5', false)">Black (soap) — for all washing</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q5', true)">Green (25°) — general purpose, good power with lower damage risk</div>
+      </div>
+      <div class="quiz-feedback" id="q5-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q6">
+      <div class="quiz-q">6. On a Full Estate job with a house wash, should you clean the driveway or the house exterior first?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q6', false)">Driveway first — it takes longer</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q6', true)">House exterior first — chemical drip from the house would dirty a freshly cleaned driveway</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q6', false)">It doesn't matter — do whichever is more convenient</div>
+      </div>
+      <div class="quiz-feedback" id="q6-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q7">
+      <div class="quiz-q">7. A customer has a wood deck that's green with algae. You should:</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q7', false)">Use the surface cleaner on it — same as concrete patio</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q7', false)">Turbo nozzle close-up to blast the algae off fast</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q7', true)">Low pressure with a 40° nozzle or soft wash system, spraying with the grain of the wood</div>
+      </div>
+      <div class="quiz-feedback" id="q7-feedback" style="display:none;"></div>
+    </div>
+
+    <div class="quiz-question" id="q8">
+      <div class="quiz-q">8. After finishing a job, what two customer-facing things should you do before driving away?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q8', false)">Invoice them and schedule the next job</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q8', true)">Walk them through the reveal and ask for a Google review on the spot</div>
+        <div class="quiz-opt" onclick="answerQuiz(this, 'q8', false)">Mention the membership and then leave without further conversation</div>
+      </div>
+      <div class="quiz-feedback" id="q8-feedback" style="display:none;"></div>
+    </div>
+
+    <div id="quiz-result" style="display:none; margin-top:16px;" class="highlight-box">
+      <p id="quiz-result-text" style="font-weight:700; font-size:14px;"></p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="btn btn-secondary" onclick="prevModule()" id="btnPrev">← Back</button>
+  <button class="btn btn-primary" onclick="nextModule()" id="btnNext">Next →</button>
+</div>
+
+<script>
+let currentModule = 0;
+const totalModules = 11;
+const moduleNames = ['Welcome','Safety','Equipment','Chemicals','Arrival','Services','Add-Ons','Surfaces','Elk Grove','Wrap-Up','Quiz'];
+let checkStates = {};
+let quizAnswers = {};
+
+function showModule(idx) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('module-' + idx).classList.add('active');
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  currentModule = idx;
+  updateProgress();
+  updateNavButtons();
+  window.scrollTo(0, 0);
+}
+
+function nextModule() {
+  if (currentModule < totalModules - 1) showModule(currentModule + 1);
+}
+function prevModule() {
+  if (currentModule > 0) showModule(currentModule - 1);
+}
+
+function updateNavButtons() {
+  document.getElementById('btnPrev').disabled = currentModule === 0;
+  document.getElementById('btnPrev').style.opacity = currentModule === 0 ? '0.4' : '1';
+  document.getElementById('btnNext').textContent = currentModule === totalModules - 1 ? '✓ Done' : 'Next →';
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.card-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  if (el.classList.contains('checked')) el.textContent = '✓';
+  else el.textContent = '';
+  updateProgress();
+}
+
+function updateProgress() {
+  const allChecks = document.querySelectorAll('.step-check');
+  const done = document.querySelectorAll('.step-check.checked').length;
+  const pct = allChecks.length > 0 ? Math.round((done / allChecks.length) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = done + ' of ' + allChecks.length + ' steps completed';
+}
+
+const quizAnswerKey = {
+  q1: 'Place drain covers or sandbags over the drain opening',
+  q2: 'Call Hannah immediately — adding those services would push the total over $1,000, which violates California law',
+  q3: 'Soft wash system with diluted SH solution applied at low pressure',
+  q4: 'Apply F9 BARC citric acid-based rust remover, dwell, agitate, rinse',
+  q5: 'Green (25°) — general purpose, good power with lower damage risk',
+  q6: 'House exterior first — chemical drip from the house would dirty a freshly cleaned driveway',
+  q7: 'Low pressure with a 40° nozzle or soft wash system, spraying with the grain of the wood',
+  q8: 'Walk them through the reveal and ask for a Google review on the spot'
+};
+
+const quizExplanations = {
+  q1: 'California law requires all storm drains to be covered before starting any wash job. This protects local waterways and is a legal compliance requirement.',
+  q2: 'The $1,000 threshold is a hard legal limit — no exceptions. If adding services would cross it, call Hannah to schedule separately.',
+  q3: 'High pressure on stucco can crack it and force water inside the walls. Soft wash uses chemistry, not pressure, to clean.',
+  q4: 'Bleach actually oxidizes rust and makes it darker and harder to remove. F9 BARC\'s citric acid reacts with iron oxide to lift it.',
+  q5: 'The green (25°) tip is the workhorse for residential concrete. Save the yellow (15°) for tough stains and never use red (0°) on residential surfaces.',
+  q6: 'Always work top-down and house-first. Chemical drip from the house wash would contaminate a freshly cleaned driveway.',
+  q7: 'High pressure fiberizes wood, causing irreparable surface damage. Low pressure + correct chemistry is the only safe method for wood.',
+  q8: 'The customer walk-through ensures satisfaction before you leave. The Google review ask should happen at peak happiness — right at the reveal.'
+};
+
+function answerQuiz(el, qId, isCorrect) {
+  if (quizAnswers[qId] !== undefined) return; // already answered
+  quizAnswers[qId] = isCorrect;
+  
+  const opts = el.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  
+  if (isCorrect) {
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    // Show correct answer
+    opts.forEach(o => {
+      if (o.textContent.trim() === quizAnswerKey[qId]) o.classList.add('correct');
+    });
+  }
+  
+  const fb = document.getElementById(qId + '-feedback');
+  fb.style.display = 'block';
+  fb.style.background = isCorrect ? 'rgba(76,175,125,0.15)' : 'rgba(224,82,82,0.12)';
+  fb.style.border = '1px solid ' + (isCorrect ? 'rgba(76,175,125,0.3)' : 'rgba(224,82,82,0.3)');
+  fb.style.color = isCorrect ? '#a3f0cb' : '#ffaaaa';
+  fb.textContent = (isCorrect ? '✓ Correct! ' : '✗ Not quite. ') + quizExplanations[qId];
+  
+  checkQuizComplete();
+}
+
+function checkQuizComplete() {
+  if (Object.keys(quizAnswers).length === 8) {
+    const correct = Object.values(quizAnswers).filter(Boolean).length;
+    const result = document.getElementById('quiz-result');
+    const resultText = document.getElementById('quiz-result-text');
+    result.style.display = 'block';
+    
+    if (correct === 8) {
+      result.style.borderColor = 'rgba(76,175,125,0.4)';
+      result.style.background = 'rgba(76,175,125,0.1)';
+      resultText.style.color = '#a3f0cb';
+      resultText.textContent = '🎉 Perfect score! You\'re cleared for your first solo job. Welcome to the team.';
+    } else if (correct >= 6) {
+      result.style.borderColor = 'rgba(200,149,53,0.4)';
+      resultText.style.color = '#e8d5a8';
+      resultText.textContent = correct + '/8 correct. Good foundation! Review the questions you missed before your first solo job.';
+    } else {
+      result.style.borderColor = 'rgba(224,82,82,0.4)';
+      result.style.background = 'rgba(224,82,82,0.08)';
+      resultText.style.color = '#ffaaaa';
+      resultText.textContent = correct + '/8 correct. Please re-read the relevant modules and retake the quiz. Reload the page to retry.';
+    }
+    
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+// Initialize
+updateProgress();
+updateNavButtons();
+</script>
+</body>
+</html>
